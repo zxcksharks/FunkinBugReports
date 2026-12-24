@@ -1,0 +1,29 @@
+package funkinbugreports.z_syntax.a_wildcardcatch_3;
+
+import funkin.modding.module.Module;
+
+/**
+ * This test (`a_errwildcard_3`) documents the failure of HScript to compile on wildcard catches (no typing).
+ * To know more, read here: https://haxe.org/manual/expression-try-catch.html
+ * 
+ * Expected behavior:
+ *  - HScript compiles.
+ * Observed behavior:
+ *  - HScript throws 'Unexpected token ")", is there invalid syntax on this line?'.
+ */
+class HScriptCatchTest extends Module
+{
+  public function new()
+  {
+    super('HScriptEnumsTest');
+
+    /**
+     * This is the relevant line; take note that the error `e` lacks a type hint -
+     * that is, the type is not explicitly stated. Since Haxe 4.1, this is acceptable, but here it fails!
+     */
+    try {} catch (e) {}
+
+    trace('Wildcard catch test succeeded - HScript compiled!');
+    active = false; // I mean, compilation was all we were looking for...
+  }
+}

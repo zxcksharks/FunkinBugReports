@@ -36,7 +36,7 @@ class HScriptSetterTest extends Module
     try {
       CPPIAEnumsTest.Params(0.0);
       trace('Success! No problems found - Enum test finished');
-    } catch (e) {
+    } catch (e:Dynamic) {
       trace('ERROR: Access threw as expected - Enum test finished');
       throw e;
     }

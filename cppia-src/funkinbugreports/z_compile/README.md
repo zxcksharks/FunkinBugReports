@@ -1,5 +1,5 @@
 # Compilation Tests
-This folder is dedicated to tests regarding compilation.
+This folder is dedicated to tests regarding CPPIA compilation.
 
 > [!WARNING]
 I haven't tested if compilation flags work on the build script. Whoops! 
