@@ -15,7 +15,7 @@ import flixel.FlxG;
  * Observed behavior:
  *  - HScript throws 'unknown identifier'.
  */
-class HScriptSetterTest extends Module
+class HScriptEnumsTest extends Module
 {
   public function new()
   {
