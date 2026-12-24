@@ -15,5 +15,5 @@ Ciao! ^w^n
 |:---:	|:---:	|:---:	|:---:	|:---:	|
 | `a_setters_1` 	| HScript + CPPIA 	| Segmentation fault when HScript triggers CPPIA setter several times.<br>Seemingly inconsistent; contact for more info! 	| `SHIFT + 1` 	| Too confusing; not made yet 	|
 | `b_enums_2` 	| HScript + CPPIA 	| HScript cannot use CPPIA enums with parameters. 	| `SHIFT + 2` 	| [polymod#648](https://github.com/FunkinCrew/polymod/issues/648) 	|
-| `z_compile - a_json2object_1` 	| CPPIA compilation 	| `json2object` uses a blacklisted class when generating array writers, which is erroneously compiled into CPPIA 	| Compile + Load mod 	| [Funkin#9927](https://github.com/FunkinCrew/Funkin/issues/8827) 	|
+| `z_compile - a_json2object_1` 	| CPPIA compilation 	| `json2object` uses a blacklisted class when generating array writers, which is erroneously compiled into CPPIA 	| Compile + Load mod 	| [Funkin#8827](https://github.com/FunkinCrew/Funkin/issues/8827) 	|
 | `z_syntax - a_wildcardcatch_1` 	| HScript compilation 	| HScript does not support wildcard catches. 	| Load mod 	| [polymod#649](https://github.com/FunkinCrew/polymod/issues/649) 	|
