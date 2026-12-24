@@ -25,7 +25,7 @@ class HScriptSetterTest extends Module
   override function onUpdate(e):Void
   {
     // Basic gating. Don't want all the tests to keep running forever...
-    if (!FlxG.keys.pressed.SHIFT || !FlxG.keys.justPressed.ONE) return;
+    if (!FlxG.keys.pressed.SHIFT || !FlxG.keys.justPressed.TWO) return;
 
     trace('Running enums test - accessing CPPIAEnumsTest.NoParams...');
 
