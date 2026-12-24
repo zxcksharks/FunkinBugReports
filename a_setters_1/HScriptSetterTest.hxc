@@ -1,0 +1,49 @@
+package funkinbugreports.a_setters_1;
+
+import funkinbugreports.a_setters_1.CPPIASetterTest;
+import funkin.modding.module.Module;
+import flixel.FlxG;
+
+/**
+ * This test (`a_setters_1`) documents the occurence of segfaults during specific setter interactions.
+ * If it doesn't become apparent, this was lifted from a script regarding Window Manipulation.
+ * 
+ * CPPIA has its own folder which makes this slightly painful for organization.
+ * Enable/start this test with `SHIFT + 1`.
+ * 
+ * Expected behavior:
+ *  - Setting `pos` works fine and passes the call through
+ * Observed behavior:
+ *  - The value indeed gets set, but will eventually result in a segfault (really fast!)
+ */
+class HScriptSetterTest extends Module
+{
+  public function new()
+  {
+    super('HScriptSetterTest');
+  }
+
+  var testActive:Bool = false;
+  var amountRun:Int = 0;
+
+  final CPPIA:CPPIASetterTest = new CPPIASetterTest();
+
+  override function onUpdate(e):Void
+  {
+    // Basic gating. Don't want all the tests to *immediately* run...
+    if (FlxG.keys.pressed.SHIFT && FlxG.keys.justPressed.ONE) testActive = !testActive;
+    if (testActive) amountRun++; else {
+      amountRun = 0;
+      return;
+    }
+
+    trace('Running setter test - iteration $amountRun');
+
+    // Setting it repeatedly to the same value is fine, but apparently if it constantly changes...
+    CPPIA.pos = Math.floor(Math.sin(amountRun * Math.PI) * 120);
+
+    trace('Successfully set `pos` - iteration $amountRun');
+
+    super.onUpdate(e);
+  }
+}

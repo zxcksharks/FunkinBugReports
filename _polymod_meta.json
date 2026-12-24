@@ -1,0 +1,10 @@
+{
+    "title": "Funkin' Bug Reports",
+    "description": "Reported issues by `zxcksharks`, compiled & documented!",
+    "contributors": [
+        "zxcksharks - Author"
+    ],
+    "api_version": "0.8.7",
+    "mod_version": "1.0.0",
+    "license": "MIT License"
+}

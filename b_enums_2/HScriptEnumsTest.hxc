@@ -1,0 +1,46 @@
+package funkinbugreports.b_enums_2;
+
+import funkinbugreports.b_enums_2.CPPIAEnumsTest;
+import funkin.modding.module.Module;
+import flixel.FlxG;
+
+/**
+ * This test (`b_enums_2`) documents the failure of HScript to access CPPIA enums with parameters.
+ * 
+ * CPPIA has its own folder which makes this slightly painful for organization.
+ * Enable/start this test with `SHIFT + 2`.
+ * 
+ * Expected behavior:
+ *  - HScript can access the enum.
+ * Observed behavior:
+ *  - HScript throws 'unknown identifier'.
+ */
+class HScriptSetterTest extends Module
+{
+  public function new()
+  {
+    super('HScriptEnumsTest');
+  }
+
+  override function onUpdate(e):Void
+  {
+    // Basic gating. Don't want all the tests to keep running forever...
+    if (!FlxG.keys.pressed.SHIFT || !FlxG.keys.justPressed.ONE) return;
+
+    trace('Running enums test - accessing CPPIAEnumsTest.NoParams...');
+
+    CPPIAEnumsTest.NoParams;
+
+    trace('Success - accessing CPPIAEnumsTest.Params(v)...');
+
+    try {
+      CPPIAEnumsTest.Params(0.0);
+      trace('Success! No problems found - Enum test finished');
+    } catch (e) {
+      trace('ERROR: Access threw as expected - Enum test finished');
+      throw e;
+    }
+
+    super.onUpdate(e);
+  }
+}
