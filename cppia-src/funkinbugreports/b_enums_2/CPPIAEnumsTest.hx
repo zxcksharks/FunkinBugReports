@@ -9,7 +9,7 @@ package funkinbugreports.b_enums_2;
  * Expected behavior:
  *  - HScript can access the enum.
  * Observed behavior:
- *  - HScript throws 'unknown identifier'.
+ *  - HScript throws 'Invalid access to field'.
  */
 enum CPPIAEnumsTest
 {
